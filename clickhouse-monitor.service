@@ -1,0 +1,15 @@
+[Unit]
+Description=ClickHouse Health Monitor (single run)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /root/monitor_CH/clickhouse-monitor/checker.py
+Environment=MONITOR_CONFIG=/root/monitor_CH/clickhouse-monitor/config.json
+Environment=MONITOR_STATE=/root/monitor_CH/clickhouse-monitor/state.json
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=clickhouse-monitor
